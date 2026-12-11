@@ -9,7 +9,7 @@ import (
 	"time"
 )
 
-var cache = pokecache.NewCache(5 * time.Second)
+var cache = pokecache.NewCache(5 * time.Minute)
 
 const locationURL = "https://pokeapi.co/api/v2/location-area/"
 const pokemonURL = "https://pokeapi.co/api/v2/pokemon/"
@@ -90,8 +90,6 @@ func fetchLocationAreas(url string) (locationAreasResponse, error) {
 		return locationAreasResponse{}, fmt.Errorf("error with ReadAll: %w", err)
 
 	}
-	//save body to the cache
-	cache.Add(url, body)
 
 	location := locationAreasResponse{}
 
@@ -99,6 +97,8 @@ func fetchLocationAreas(url string) (locationAreasResponse, error) {
 	if err != nil {
 		return locationAreasResponse{}, fmt.Errorf("unmarshal call went haywire: %w", err)
 	}
+	//save body to the cache
+	cache.Add(url, body)
 
 	return location, nil
 
@@ -139,8 +139,6 @@ func fetchLocationArea(name string) (locationAreaResponse, error) {
 		return locationAreaResponse{}, fmt.Errorf("error with ReadAll: %w", err)
 
 	}
-	//save body to the cache
-	cache.Add(url, body)
 
 	location := locationAreaResponse{}
 
@@ -148,6 +146,9 @@ func fetchLocationArea(name string) (locationAreaResponse, error) {
 	if err != nil {
 		return locationAreaResponse{}, fmt.Errorf("unmarshal call went haywire: %w", err)
 	}
+
+	//save body to the cache
+	cache.Add(url, body)
 
 	return location, nil
 
@@ -188,8 +189,6 @@ func fetchPokemon(name string) (Pokemon, error) {
 		return Pokemon{}, fmt.Errorf("error with ReadAll: %w", err)
 
 	}
-	//save body to the cache
-	cache.Add(url, body)
 
 	pokemon := Pokemon{}
 
@@ -197,6 +196,9 @@ func fetchPokemon(name string) (Pokemon, error) {
 	if err != nil {
 		return Pokemon{}, fmt.Errorf("unmarshal call went haywire: %w", err)
 	}
+
+	//save body to the cache
+	cache.Add(url, body)
 
 	return pokemon, nil
 
